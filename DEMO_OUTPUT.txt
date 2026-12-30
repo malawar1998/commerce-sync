@@ -1,0 +1,72 @@
+
+Initial stock:
+{
+  "sku": "SHOE-001",
+  "available": 5
+}
+
+Shopify order:
+{
+  "status": "reserved",
+  "duplicate": false
+}
+
+Replay of same webhook:
+{
+  "status": "reserved",
+  "duplicate": true
+}
+
+Amazon order:
+{
+  "status": "reserved",
+  "duplicate": false
+}
+
+TikTok order: insufficient stock:
+{
+  "status": "out_of_stock",
+  "duplicate": false
+}
+
+Remaining inventory:
+[
+  {
+    "sku": "SHOE-001",
+    "available": 1
+  }
+]
+
+Record underpaid payout:
+{
+  "status": "recorded"
+}
+
+Reconciliation:
+[
+  {
+    "provider": "amazon",
+    "order_id": "order-2",
+    "expected_cents": 8800,
+    "paid_cents": null,
+    "difference_cents": null,
+    "status": "missing"
+  },
+  {
+    "provider": "shopify",
+    "order_id": "order-1",
+    "expected_cents": 8800,
+    "paid_cents": 8700,
+    "difference_cents": -100,
+    "status": "mismatch"
+  }
+]
+
+Mock upstream retry:
+{
+  "provider": "amazon",
+  "skus": [
+    "SHOE-001"
+  ],
+  "attempts": 2
+}
